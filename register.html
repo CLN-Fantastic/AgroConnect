@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register – SmartHarvest GH</title>
+  <link rel="stylesheet" href="css/utils/variables.css">
+  <link rel="stylesheet" href="css/register.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:700,400|Open+Sans:400,600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  <main>
+    <section class="register-section redesigned-form">
+      <h1>Create Your Account</h1>
+      <form id="register-form" action="/register" method="POST">
+        <label for="user-type">I am a:</label>
+        <select id="user-type" name="user-type" required>
+          <option value="">Select...</option>
+          <option value="farmer">Farmer</option>
+          <option value="buyer">Buyer</option>
+          <option value="Agric Officer">Agric Officer</option>
+          <option value="truck driver">Truck driver</option>
+        </select>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <label for="number">Phone</label>
+        <input type="tel" id="number" name="number" pattern="[0-9]{10}" required>
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" required>
+        <label for="password">Password</label>
+        <input type="password" minlength="8" maxlength="20" id="password" name="password" required>
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" minlength="8" maxlength="20" id="confirm-password" name="confirm-password" required>
+        <button type="submit">Register</button>
+      </form>
+      <p>Already have an account? <a href="login.html">Login here</a></p>
+    </section>
+  </main>
+  <!-- Footer Include -->
+  <footer class="main-footer" style="background:#fff;padding:2rem 0;text-align:center;box-shadow:0 2px 10px rgba(56,142,60,0.08);">
+    <div class="footer-social" style="margin-bottom:1rem;">
+      <a href="https://facebook.com" target="_blank" rel="noopener" style="margin:0 12px;color:#4267B2;font-size:2rem;vertical-align:middle;">
+        <ion-icon name="logo-facebook"></ion-icon>
+      </a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" style="margin:0 12px;color:#1DA1F2;font-size:2rem;vertical-align:middle;">
+        <ion-icon name="logo-twitter"></ion-icon>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" style="margin:0 12px;color:#E1306C;font-size:2rem;vertical-align:middle;">
+        <ion-icon name="logo-instagram"></ion-icon>
+      </a>
+    </div>
+    <div style="color:#888;font-size:1rem;">&copy; 2025 SmartHarvest GH. All rights reserved.</div>
+  </footer>
+
+  <!-- Ionicons CDN for social icons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="js/register.js"></script>
+  <script>
+    fetch('components/header.html').then(r => r.text()).then(html => {
+      document.getElementById('header-placeholder').innerHTML = html;
+    });
+
+    // Password match validation
+    document.getElementById('register-form').addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      // Clear previous registration info
+      localStorage.removeItem('userLoggedIn');
+      localStorage.removeItem('userType');
+      localStorage.removeItem('canPurchase');
+
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+      if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+      }
+      // User type validation
+      const userType = document.getElementById('user-type').value;
+      if (!userType) {
+        alert('Please select your account type (Farmer, Buyer, Agric Officer, or Truck driver).');
+        return;
+      }
+
+      // Always succeed for any valid user type
+      if (
+        userType === 'farmer' ||
+        userType === 'buyer' ||
+        userType === 'Agric Officer' ||
+        userType === 'truck driver'
+      ) {
+        // Store user info in localStorage
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        users.push({
+          'user-type': userType,
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          number: document.getElementById('number').value,
+          location: document.getElementById('location').value,
+          password: password
+        });
+        localStorage.setItem('users', JSON.stringify(users));
+
+        alert('Registration successful!');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Gather form data
+      const form = event.target;
+      const formData = new FormData(form);
+
+      // Send registration request via fetch
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData
+        });
+        if (response.ok) {
+          const result = await response.json();
+          if (result.success) {
+            alert('Registration successful!');
+            window.location.href = 'login.html';
+          } else {
+            alert(result.message || 'Registration failed. Please try again.');
+          }
+        } else {
+          alert('Registration failed. Please try again.');
+        }
+      } catch (error) {
+        alert('An error occurred. Please try again.');
+      }
+    });
+
+    // Restrict phone input to numbers only
+    document.getElementById('number').addEventListener('input', function(event) {
+      const input = event.target;
+      input.value = input.value.replace(/[^0-9]/g, ''); // Remove non-numeric characters
+      if (input.value.length > 10) {
+        input.value = input.value.slice(0, 10); // Limit to 10 digits
+      }
+    });
+  </script>
+</body>
+</html>

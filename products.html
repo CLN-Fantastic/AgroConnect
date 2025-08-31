@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products – SmartHarvest GH</title>
+  <link rel="stylesheet" href="css/utils/variables.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/card.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:700,400|Open+Sans:400,600&display=swap" rel="stylesheet">
+  <style>
+    .marquee-products {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      background: transparent;
+      padding-bottom: 2rem;
+    }
+    .marquee-inner {
+      display: flex;
+      flex-wrap: nowrap;
+      animation: marquee-scroll 30s linear infinite;
+      gap: 2rem;
+    }
+    .marquee-inner .product-card {
+      flex: 0 0 auto;
+      margin-right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .marquee-inner .product-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  <script>
+    // Add logout button if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('userLoggedIn')) {
+        const header = document.getElementById('header-placeholder');
+        const logoutBtn = document.createElement('button');
+        logoutBtn.textContent = 'Logout';
+        logoutBtn.style.cssText = 'margin-left:1rem;padding:0.5rem 1.2rem;background:#d32f2f;color:#fff;border:none;border-radius:7px;cursor:pointer;font-weight:600;';
+        logoutBtn.onclick = function() {
+          localStorage.removeItem('userLoggedIn');
+          localStorage.removeItem('userType');
+          localStorage.removeItem('canPurchase');
+          window.location.href = 'login.html';
+        };
+        // Wait for header to load, then append logout button
+        const checkHeaderLoaded = setInterval(() => {
+          if (header && header.innerHTML.trim() !== '') {
+            header.appendChild(logoutBtn);
+            clearInterval(checkHeaderLoaded);
+          }
+        }, 100);
+      }
+    });
+  </script>
+  <main>
+    <section class="redesigned-products">
+      <h1>Browse Farm Products</h1>
+      <div class="product-search-bar">
+        <input type="text" id="search-input" placeholder="Search products by name..." />
+        <button id="search-btn">Search</button>
+      </div>
+      <div class="filters" style="display:flex;gap:1.2rem;justify-content:center;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;background:#f8faf8;padding:1.1rem 0.7rem 1.1rem 0.7rem;border-radius:12px;box-shadow:0 2px 12px rgba(56,142,60,0.07);">
+        <select id="filter-type" style="padding:0.6rem 1.1rem;border-radius:8px;border:1px solid #d0d0d0;font-size:1rem;background:#fff;color:var(--color-brown);min-width:160px;">
+          <option value="">All  Kinds of Farm Produce</option>
+        </select>
+        <a href="crop-calendar.html" class="cta-btn secondary" style="display:flex;align-items:center;gap:0.5rem;margin:0 1rem;min-width:160px;font-weight:600;font-size:1.05rem;box-shadow:0 2px 8px rgba(56,142,60,0.08);padding:0.7rem 1.5rem;border-radius:8px;transition:background 0.2s, color 0.2s;">
+          <img src="Farm products/🌱 Segredos Revelados para Sucesso na Agricultura Comercial! 🚜.jpeg" alt="Crop Calendar" style="width:28px;height:28px;object-fit:cover;border-radius:7px;box-shadow:0 1px 4px rgba(56,142,60,0.10);vertical-align:middle;"> Crop Calendar
+        </a>
+
+      </div>
+      <div class="product-cards marquee-products" id="products-list" style="overflow:hidden;white-space:nowrap;">
+        <div class="marquee-inner">
+          <div class="product-card">
+            <!-- Remove product image -->
+            <!-- <img src="Farm products/8 Tactics To Grow Tomatoes.jpeg" ... > -->
+            <div class="product-info">
+              <h3 class="product-name">Tomato</h3>
+              <p class="product-price">₦2,000</p>
+              <p class="product-quantity">Quantity: 50kg</p>
+              <button class="contact-farmer-btn">Contact Farmer</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <!-- <img src="Farm products/15 Best Fertilizers for Maize Farm [Organic & Inorganic].jpeg" ... > -->
+            <div class="product-info">
+              <h3 class="product-name">Maize</h3>
+              <p class="product-price">₦1,800</p>
+              <p class="product-quantity">Quantity: 100kg</p>
+              <button class="contact-farmer-btn">Contact Farmer</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <!-- <img src="Farm products/cassava.jpeg" ... > -->
+            <div class="product-info">
+              <h3 class="product-name">Cassava</h3>
+              <p class="product-price">₦5,500</p>
+              <p class="product-quantity">Quantity: 30 bags</p>
+              <button class="contact-farmer-btn">Contact Farmer</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <!-- <img src="Farm products/Carrort farm.jpeg" ... > -->
+            <div class="product-info">
+              <h3 class="product-name">Carrot</h3>
+              <p class="product-price">₦3,000</p>
+              <p class="product-quantity">Quantity: 20kg</p>
+              <button class="contact-farmer-btn">Contact Farmer</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <!-- <img src="Farm products/cabbage.jpeg" ... > -->
+            <div class="product-info">
+              <h3 class="product-name">Cabbage</h3>
+              <p class="product-price">₦2,500</p>
+              <p class="product-quantity">Quantity: 40kg</p>
+              <button class="contact-farmer-btn">Contact Farmer</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <!-- <img src="Farm products/Banana.jfif" ... > -->
+            <div class="product-info">
+              <h3 class="product-name">Banana</h3>
+              <p class="product-price">₦1,200</p>
+              <p class="product-quantity">Quantity: 1 bunch</p>
+              <button class="contact-farmer-btn">Contact Farmer</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <!-- <img src="Farm products/Coconut farm.jpeg" ... > -->
+            <div class="product-info">
+              <h3 class="product-name">Coconut</h3>
+              <p class="product-price">GH¢2,000</p>
+              <p class="product-quantity">Quantity: 10 pieces</p>
+              <button class="contact-farmer-btn">Contact Farmer</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <!-- <img src="Farm products/Cocoa Farm.jpeg" ... > -->
+            <div class="product-info">
+              <h3 class="product-name">Cocoa</h3>
+              <p class="product-price">GH¢5,000</p>
+              <p class="product-quantity">Quantity: 50kg</p>
+              <button class="contact-farmer-btn">Contact Farmer</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <!-- <img src="Farm products/cocoyam.jfif" ... > -->
+            <div class="product-info">
+              <h3 class="product-name">Cocoyam</h3>
+              <p class="product-price">₦4,000</p>
+              <p class="product-quantity">Quantity: 1 bag</p>
+              <button class="contact-farmer-btn">Contact Farmer</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <!-- <img src="Farm products/Creats Eggs.jfif" ... > -->
+            <div class="product-info">
+              <h3 class="product-name">Eggs</h3>
+              <p class="product-price">₦1,500</p>
+              <p class="product-quantity">Quantity: 1 crate</p>
+              <button class="contact-farmer-btn">Contact Farmer</button>
+            </div>
+          </div>
+          <!-- Add more product cards as needed for demo -->
+        </div>
+      </div>
+      <div class="pagination-controls">
+        <button id="prev-page" disabled>Previous</button>
+        <span id="page-info">Page 1</span>
+      </div>
+      <div id="no-results-message" style="display:none;text-align:center;color:var(--color-brown);font-size:1.1rem;margin-top:2rem;">No farm products found. Try adjusting your search or filters.</div>
+    </section>
+  </main>
+  <!-- Footer Include -->
+  <footer class="main-footer" style="background:#fff;padding:2rem 0;text-align:center;box-shadow:0 2px 10px rgba(56,142,60,0.08);">
+    <div class="footer-social" style="margin-bottom:1rem;">
+      <a href="https://facebook.com" target="_blank" rel="noopener" style="margin:0 12px;color:#4267B2;font-size:2rem;vertical-align:middle;">
+        <ion-icon name="logo-facebook"></ion-icon>
+      </a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" style="margin:0 12px;color:#1DA1F2;font-size:2rem;vertical-align:middle;">
+        <ion-icon name="logo-twitter"></ion-icon>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" style="margin:0 12px;color:#E1306C;font-size:2rem;vertical-align:middle;">
+        <ion-icon name="logo-instagram"></ion-icon>
+      </a>
+    </div>
+    <div style="color:#888;font-size:1rem;">&copy; 2025 SmartHarvest GH. All rights reserved.</div>
+  </footer>
+
+  <!-- Ionicons CDN for social icons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="js/products.js"></script>
+  <script>
+    fetch('components/header.html').then(r => r.text()).then(html => {
+      document.getElementById('header-placeholder').innerHTML = html;
+    });
+    fetch('components/footer.html').then(r => r.text()).then(html => {
+      document.getElementById('footer-placeholder').innerHTML = html;
+    });
+  </script>
+  <script>
+    // Simple authentication check (replace with real logic as needed)
+    function isUserLoggedIn() {
+      return !!localStorage.getItem('userLoggedIn');
+    }
+
+    // Get current user type
+    function getUserType() {
+      return localStorage.getItem('userType');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // If user can purchase, make product cards flex
+      if (localStorage.getItem('canPurchase') === 'true') {
+        const productsList = document.getElementById('products-list');
+        productsList.style.display = 'flex';
+        productsList.style.flexWrap = 'wrap';
+        productsList.style.justifyContent = 'center';
+        productsList.style.gap = '2rem 1.5rem';
+
+        // Make product images flex (responsive in checkout/product cards)
+        document.querySelectorAll('.product-image').forEach(function(img) {
+          img.style.display = 'flex';
+          img.style.alignItems = 'center';
+          img.style.justifyContent = 'center';
+        });
+      }
+
+      document.querySelectorAll('.contact-farmer-btn').forEach(function(btn, idx) {
+        btn.addEventListener('click', function(e) {
+          // Prompt user to login or register before purchase
+          if (!isUserLoggedIn()) {
+            e.preventDefault();
+            if (confirm('You must have an account to contact a farmer and place an order. Do you want to login? Click Cancel to register.')) {
+              window.location.href = 'login.html';
+            } else {
+              window.location.href = 'register.html';
+            }
+            return false;
+          }
+          // Only buyers can purchase
+          if (getUserType() !== 'buyer') {
+            alert('Only buyers can purchase products.');
+            return false;
+          }
+          // Get product info from card
+          const card = btn.closest('.product-card');
+          const name = card.querySelector('.product-name').textContent;
+          const price = card.querySelector('.product-price').textContent;
+          const quantity = card.querySelector('.product-quantity').textContent;
+          const image = card.querySelector('.product-image').src;
+
+          // Save purchase request to localStorage for farmer approval
+          let pendingPurchases = JSON.parse(localStorage.getItem('pendingPurchases') || '[]');
+          pendingPurchases.push({
+            name,
+            price,
+            quantity,
+            image,
+            buyer: localStorage.getItem('userEmail') || 'Unknown',
+            status: 'pending'
+          });
+          localStorage.setItem('pendingPurchases', JSON.stringify(pendingPurchases));
+
+          alert('Purchase request sent! Awaiting farmer approval.');
+        });
+      });
+
+      // Redirect user to their dashboard after login based on userType
+      if (localStorage.getItem('userLoggedIn')) {
+        const userType = localStorage.getItem('userType');
+        switch (userType) {
+          case 'farmer':
+            window.location.href = 'farmer-dashboard.html';
+            break;
+          case 'buyer':
+            window.location.href = 'buyer-dashboard.html';
+            break;
+          case 'Agric Officer':
+            window.location.href = 'agric-officer-dashboard.html';
+            break;
+          case 'truck driver':
+            window.location.href = 'truck-driver-dashboard.html';
+            break;
+          // ...existing code...
+        }
+      }
+    });
+  </script>
+</body>
+</html>

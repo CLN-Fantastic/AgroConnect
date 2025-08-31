@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – SmartHarvest GH</title>
+  <link rel="stylesheet" href="css/login-new.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:700,400|Open+Sans:400,600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  <main>
+    <section class="login-section redesigned-form">
+      <h1>Login to SmartHarvest GH</h1>
+      <form id="login-form">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+        <button type="submit">Login</button>
+      </form>
+      <p>Don't have an account? <a href="register.html">Register here</a></p>
+      <div id="login-error" style="color:red;margin-top:1rem;"></div>
+    </section>
+  </main>
+  <footer class="main-footer" style="background:#fff;padding:2rem 0;text-align:center;box-shadow:0 2px 10px rgba(56,142,60,0.08);">
+    <div class="footer-social" style="margin-bottom:1rem;">
+      <a href="https://facebook.com" target="_blank" rel="noopener" style="margin:0 12px;color:#4267B2;font-size:2rem;vertical-align:middle;">
+        <ion-icon name="logo-facebook"></ion-icon>
+      </a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" style="margin:0 12px;color:#1DA1F2;font-size:2rem;vertical-align:middle;">
+        <ion-icon name="logo-twitter"></ion-icon>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" style="margin:0 12px;color:#E1306C;font-size:2rem;vertical-align:middle;">
+        <ion-icon name="logo-instagram"></ion-icon>
+      </a>
+    </div>
+    <div style="color:#888;font-size:1rem;">&copy; 2025 SmartHarvest GH. All rights reserved.</div>
+  </footer>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="js/login-new.js"></script>
+  <script>
+    fetch('components/header.html').then(r => r.text()).then(html => {
+      document.getElementById('header-placeholder').innerHTML = html;
+    });
+    fetch('components/footer.html').then(r => r.text()).then(html => {
+      document.getElementById('footer-placeholder').innerHTML = html;
+    });
+
+    // Show logout button if logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('userLoggedIn')) {
+        const header = document.getElementById('header-placeholder');
+        const logoutBtn = document.createElement('button');
+        logoutBtn.textContent = 'Logout';
+        logoutBtn.style.cssText = 'margin-left:1rem;padding:0.5rem 1.2rem;background:#d32f2f;color:#fff;border:none;border-radius:7px;cursor:pointer;font-weight:600;';
+        logoutBtn.onclick = function() {
+          localStorage.removeItem('userLoggedIn');
+          localStorage.removeItem('userType');
+          localStorage.removeItem('canPurchase');
+          window.location.href = 'login.html';
+        };
+        const checkHeaderLoaded = setInterval(() => {
+          if (header && header.innerHTML.trim() !== '') {
+            header.appendChild(logoutBtn);
+            clearInterval(checkHeaderLoaded);
+          }
+        }, 100);
+      }
+    });
+
+    // Buyer login flag logic
+    document.getElementById('login-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+      const user = users.find(u => u.email === email && u.password === password);
+
+      // Clear previous login info
+      localStorage.removeItem('userLoggedIn');
+      localStorage.removeItem('userType');
+      localStorage.removeItem('canPurchase');
+      localStorage.removeItem('currentUser');
+
+      if (user) {
+        localStorage.setItem('userLoggedIn', 'true');
+        localStorage.setItem('userType', user['user-type']);
+        if (user['user-type'] === 'buyer') {
+          localStorage.setItem('canPurchase', 'true');
+        }
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        // Redirect to dashboard based on user-type
+        switch (user['user-type']) {
+          case 'farmer':
+            window.location.href = 'farmer-dashboard.html';
+            break;
+          case 'buyer':
+            window.location.href = 'buyer-dashboard.html';
+            break;
+          case 'Agric Officer':
+            window.location.href = 'agric-officer-dashboard.html';
+            break;
+          case 'truck driver':
+            window.location.href = 'truck-driver-dashboard.html';
+            break;
+          default:
+            window.location.href = 'dashboard.html';
+        }
+      } else {
+        document.getElementById('login-error').textContent = 'Invalid email or password.';
+      }
+    });
+  </script>
+</body>
+</html>
+        document.getElementById('login-error').textContent = 'Invalid email, password, or account type.';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Truck Driver Dashboard – SmartHarvest GH</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <h1>Truck Driver Dashboard</h1>
+  <!-- Truck Driver-specific content goes here -->
+
+  <section class="dashboard-card" id="confirmed-goods-section" style="margin-top:2rem;">
+    <h2>Goods Confirmed for Delivery</h2>
+    <div id="confirmed-goods-list" style="display:flex;flex-wrap:wrap;gap:1rem;"></div>
+  </section>
+
+  <script>
+    const confirmedGoodsList = document.getElementById('confirmed-goods-list');
+
+    function renderConfirmedGoods() {
+      confirmedGoodsList.innerHTML = '';
+      const notifications = JSON.parse(localStorage.getItem('farmerNotifications')) || [];
+      const confirmed = notifications.filter(n => n.confirmed);
+      if (confirmed.length === 0) {
+        confirmedGoodsList.innerHTML = '<div style="color:#888;">No goods confirmed for delivery yet.</div>';
+        return;
+      }
+      confirmed.forEach((note, idx) => {
+        const item = document.createElement('div');
+        item.style = 'border:1px solid #eee;padding:1rem;width:260px;background:#fafafa;border-radius:8px;';
+        let deliveryStatus = '';
+        if (note.truckDriverStatus === 'canDeliver') {
+          deliveryStatus = '<span style="color:green;font-weight:600;">Truck Driver: Can Deliver</span>';
+        } else if (note.truckDriverStatus === 'cannotDeliver') {
+          deliveryStatus = '<span style="color:red;font-weight:600;">Truck Driver: Cannot Deliver</span>';
+        } else {
+          deliveryStatus = `
+            <button onclick="indicateDelivery(${idx}, true)" style="margin-top:0.7rem;padding:0.4rem 1rem;background:#388e3c;color:#fff;border:none;border-radius:7px;cursor:pointer;font-weight:600;">Can Deliver</button>
+            <button onclick="indicateDelivery(${idx}, false)" style="margin-top:0.7rem;margin-left:0.7rem;padding:0.4rem 1rem;background:#d32f2f;color:#fff;border:none;border-radius:7px;cursor:pointer;font-weight:600;">Cannot Deliver</button>
+          `;
+        }
+        item.innerHTML = `
+          <div style="font-weight:600;">${note.productName}</div>
+          <div style="color:#388e3c;">GHS ${note.price}</div>
+          <div><strong>Buyer:</strong> ${note.buyer} (${note.buyerEmail})</div>
+          <div><strong>Requested:</strong> ${new Date(note.timestamp).toLocaleString()}</div>
+          <div><strong>Buyer Location:</strong> ${note.buyerLocation || 'N/A'}</div>
+          <div><strong>Buyer Quantity:</strong> ${note.buyerQuantity || 'N/A'}</div>
+          <div><strong>Delivery Location:</strong> ${note.deliveryLocation || 'N/A'}</div>
+          <div><strong>Delivery Contact:</strong> ${note.deliveryContact || 'N/A'}</div>
+          <div><strong>Delivery Date:</strong> ${note.deliveryDate || 'N/A'}</div>
+          <div style="margin-top:0.7rem;">${deliveryStatus}</div>
+        `;
+        confirmedGoodsList.appendChild(item);
+      });
+    }
+
+    window.indicateDelivery = function(idx, canDeliver) {
+      const notifications = JSON.parse(localStorage.getItem('farmerNotifications')) || [];
+      notifications.filter(n => n.confirmed)[idx].truckDriverStatus = canDeliver ? 'canDeliver' : 'cannotDeliver';
+      localStorage.setItem('farmerNotifications', JSON.stringify(notifications));
+      renderConfirmedGoods();
+      alert(canDeliver
+        ? 'You have indicated you can deliver. Farmer and buyer will be notified.'
+        : 'You have indicated you cannot deliver. Farmer and buyer will be notified.');
+    };
+
+    renderConfirmedGoods();
+  </script>
+</body>
+</html>
